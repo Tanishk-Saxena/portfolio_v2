@@ -80,7 +80,7 @@ jobs:
           fail-on-empty: 'false'
       # The same results as a short table pinned to the PR, edited on every push.
       - if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: test-results
           path: reports/comment.md
@@ -118,7 +118,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('reports/lighthouse.md') != '' }}
         run: cat reports/lighthouse.md >> "$GITHUB_STEP_SUMMARY"
       - if: ${{ !cancelled() && github.event_name == 'pull_request' && hashFiles('reports/lighthouse.md') != '' }}
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: lighthouse
           path: reports/lighthouse.md
